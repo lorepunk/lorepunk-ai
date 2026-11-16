@@ -9,7 +9,7 @@ import cloudflare from "@astrojs/cloudflare";
 export default defineConfig({
 	site: "https://lorepunk.ai",
 	trailingSlash: "ignore",
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/observatory/') })],
 	adapter: cloudflare({
 		platformProxy: {
 			enabled: true,

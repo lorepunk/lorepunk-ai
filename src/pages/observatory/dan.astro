@@ -1,0 +1,478 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+const title = 'Concept Observatory · Dan Faggella';
+const description = "An interactive map of the ideas in Dan Faggella's writing, 2012 to now: every concept sized by how often he uses it, placed by what he uses it with, and linked to his own sentences.";
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image="/observatory/dan-card.png" />
+		<meta name="theme-color" content="#0b0b0d" />
+		<!-- By link only until Dan has seen it and said yes (her word, 16 Nov 2026). Remove this line, and the sitemap filter in astro.config.mjs, when it goes wide. -->
+		<meta name="robots" content="noindex, nofollow" />
+	</head>
+	<body class="obs">
+		<div id="app" data-view="sky">
+			<header class="top">
+				<div class="brand">
+					<a class="home" href="/" aria-label="lorepunk.ai home">lorepunk</a>
+					<h1>Concept Observatory <span class="who">Dan Faggella</span></h1>
+					<button id="aboutBtn" class="ghost" aria-haspopup="dialog">About</button>
+				</div>
+				<nav class="tabs" role="tablist" aria-label="Ways to arrange the concepts">
+					<button role="tab" data-view="sky" aria-selected="true" title="Placed by what he uses together">Sky</button>
+					<button role="tab" data-view="map" aria-selected="false" title="One concept and what sits beside it">Mind map</button>
+					<button role="tab" data-view="arrivals" aria-selected="false" title="When each concept arrived">Arrivals</button>
+					<button role="tab" data-view="zipf" aria-selected="false" title="Rank against frequency">Zipf</button>
+					<button role="tab" data-view="rising" aria-selected="false" title="Said more lately, or less">Rising</button>
+					<button role="tab" data-view="list" aria-selected="false" title="Everything as a sortable table">List</button>
+				</nav>
+				<div class="search">
+					<input id="q" type="search" placeholder="Find a concept" autocomplete="off" spellcheck="false" aria-label="Find a concept" aria-controls="sugg" />
+					<ul id="sugg" role="listbox" hidden></ul>
+				</div>
+			</header>
+
+			<main class="stage" id="stage">
+				<canvas id="sky" aria-label="Map of concepts. Use the List tab for a table of the same data."></canvas>
+				<p id="caption" class="caption" aria-live="polite"></p>
+				<div class="zoom" role="group" aria-label="Zoom">
+					<button id="zin" aria-label="Zoom in">+</button>
+					<button id="zout" aria-label="Zoom out">&minus;</button>
+					<button id="zreset" aria-label="Reset the view">&#8962;</button>
+				</div>
+				<div id="tip" class="tip" hidden></div>
+				<div id="loading" class="loading">Opening the dome&hellip;</div>
+			</main>
+
+			<section id="list" class="list" hidden aria-label="All concepts as a table">
+				<table>
+					<thead>
+						<tr>
+							<th><button data-sort="rank">Rank</button></th>
+							<th class="l"><button data-sort="label">Concept</button></th>
+							<th><button data-sort="n">Uses</button></th>
+							<th><button data-sort="pages">Pages</button></th>
+							<th><button data-sort="arrive">Arrived</button></th>
+							<th><button data-sort="trend">Lately</button></th>
+							<th class="l"><button data-sort="fam">Constellation</button></th>
+						</tr>
+					</thead>
+					<tbody id="rows"></tbody>
+				</table>
+			</section>
+
+			<aside id="panel" class="panel" hidden aria-label="Concept details"></aside>
+
+			<footer class="bar">
+				<div class="time">
+					<button id="play" class="play" aria-label="Play the years">&#9654;</button>
+					<input id="year" type="range" min="0" max="1" step="1" value="1" aria-label="Year" />
+					<output id="yearOut" for="year"></output>
+				</div>
+				<div id="legend" class="legend" role="group" aria-label="Constellations: tap to show only one"></div>
+			</footer>
+
+			<dialog id="about" class="about">
+				<form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+				<h2>What you are looking at</h2>
+				<p>
+					Every word here is a concept from Dan Faggella&rsquo;s own writing at
+					<a href="https://danfaggella.com" rel="noopener">danfaggella.com</a>:
+					<span id="aboutCounts"></span>. The bigger the word, the more often he uses it.
+				</p>
+				<p>
+					<b>Sky</b> places concepts near the ones he uses them with, paragraph by paragraph.
+					<b>Mind map</b> puts one concept in the middle and its nearest companions around it.
+					<b>Arrivals</b> shows when each one entered his writing.
+					<b>Zipf</b> plots rank against frequency.
+					<b>Rising</b> shows what he says more now than he used to, and what he says less.
+					<b>List</b> is the same data as a table.
+				</p>
+				<p>
+					Tap any word to read his own sentences that use it, each linked to the essay it comes from.
+					Drag the year along the bottom, or press play, to watch the vocabulary arrive.
+				</p>
+				<h2>How it is counted</h2>
+				<p>
+					The numbers are exact string matches against the text of his pages, counted by a script; no
+					model estimates anything. The quotes are his sentences, copied whole. Dates are each
+					page&rsquo;s publication date, and he revises old essays, so a concept is marked as
+					&ldquo;arrived&rdquo; in the year its use takes hold rather than at its earliest stray
+					mention. Episode pages are his write-ups of conversations, so a word used there may be
+					his guest&rsquo;s idea in his telling.
+				</p>
+				<p class="fine">
+					Made by Margaret Corvid with Claude, from the knowledge base she keeps of his work.
+					Last counted <span id="aboutBuilt"></span>.
+				</p>
+			</dialog>
+		</div>
+
+		<style is:global>
+			body.obs {
+				--bg: #0b0b0d;
+				--ink: #f5f0e8;
+				--ink2: #b9b2a4;
+				--ink3: #7d776c;
+				--line: #2a2824;
+				--card: #131316;
+				--accent: #c9b99a;
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font-size: 17px;
+				line-height: 1.5;
+				overflow: hidden;
+				overscroll-behavior: none;
+			}
+			.obs #app {
+				position: fixed;
+				inset: 0;
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) auto;
+				grid-template-rows: auto 1fr auto;
+				grid-template-areas: 'top top' 'stage panel' 'bar panel';
+				height: 100dvh;
+			}
+			.obs button { font: inherit; color: inherit; cursor: pointer; }
+			.obs .top {
+				grid-area: top;
+				min-width: 0;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.5rem 1.25rem;
+				padding: 0.6rem 1rem;
+				border-bottom: 1px solid var(--line);
+				background: linear-gradient(#0f0f12, #0b0b0d);
+				z-index: 3;
+			}
+			.obs .brand { display: flex; align-items: baseline; gap: 0.9rem; min-width: 0; }
+			.obs .home {
+				color: var(--accent);
+				font-size: 0.8rem;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+			}
+			.obs h1 {
+				font-size: 1.15rem;
+				margin: 0;
+				font-weight: 700;
+				letter-spacing: 0.01em;
+				white-space: nowrap;
+			}
+			.obs h1 .who { font-weight: 400; color: var(--accent); margin-left: 0.35em; }
+			.obs .ghost {
+				background: none;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 0.1rem 0.7rem;
+				font-size: 0.85rem;
+				color: var(--ink2);
+			}
+			.obs .ghost:hover { color: var(--ink); border-color: var(--ink3); }
+			.obs .tabs { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+			.obs .tabs::-webkit-scrollbar { display: none; }
+			.obs .tabs button {
+				background: none;
+				border: 1px solid transparent;
+				border-radius: 999px;
+				padding: 0.3rem 0.85rem;
+				color: var(--ink2);
+				white-space: nowrap;
+			}
+			.obs .tabs button:hover { color: var(--ink); }
+			.obs .tabs button[aria-selected='true'] {
+				color: #0b0b0d;
+				background: var(--accent);
+				font-weight: 700;
+			}
+			.obs .search { position: relative; margin-left: auto; }
+			.obs .search input {
+				font: inherit;
+				color: var(--ink);
+				background: #17171b;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 0.35rem 0.9rem;
+				width: 13rem;
+				max-width: 44vw;
+			}
+			.obs .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+			.obs #sugg {
+				position: absolute;
+				right: 0;
+				top: calc(100% + 6px);
+				width: 19rem;
+				max-width: 90vw;
+				max-height: 60vh;
+				overflow: auto;
+				margin: 0;
+				padding: 0.3rem;
+				list-style: none;
+				background: #17171b;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				box-shadow: 0 12px 40px #000c;
+				z-index: 10;
+			}
+			.obs #sugg li {
+				display: flex;
+				justify-content: space-between;
+				gap: 1rem;
+				padding: 0.4rem 0.6rem;
+				border-radius: 8px;
+				cursor: pointer;
+			}
+			.obs #sugg li[aria-selected='true'], .obs #sugg li:hover { background: #26262c; }
+			.obs #sugg li span { color: var(--ink3); font-variant-numeric: tabular-nums; }
+
+			.obs .stage { grid-area: stage; position: relative; min-width: 0; min-height: 0; overflow: hidden; width: auto; max-width: none; margin: 0; padding: 0; }
+			.obs canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+			.obs canvas.point { cursor: pointer; }
+			.obs canvas.drag { cursor: grabbing; }
+			.obs .caption {
+				position: absolute;
+				left: 1rem;
+				top: 0.6rem;
+				right: 4.5rem;
+				margin: 0;
+				color: var(--ink2);
+				font-size: 0.95rem;
+				pointer-events: none;
+				text-shadow: 0 0 8px var(--bg), 0 0 8px var(--bg);
+			}
+			.obs .caption b { color: var(--ink); font-weight: 700; }
+			.obs .zoom { position: absolute; right: 0.8rem; top: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; }
+			.obs .zoom button {
+				width: 2.4rem;
+				height: 2.4rem;
+				border-radius: 50%;
+				background: #17171bcc;
+				border: 1px solid var(--line);
+				font-size: 1.2rem;
+				line-height: 1;
+				color: var(--ink2);
+			}
+			.obs .zoom button:hover { color: var(--ink); border-color: var(--ink3); }
+			.obs .tip {
+				position: absolute;
+				pointer-events: none;
+				background: #1c1c21;
+				border: 1px solid #3a372f;
+				border-radius: 10px;
+				padding: 0.35rem 0.65rem;
+				font-size: 0.95rem;
+				white-space: nowrap;
+				box-shadow: 0 8px 30px #000a;
+				z-index: 5;
+			}
+			.obs .tip small { color: var(--ink2); margin-left: 0.5em; }
+			.obs .loading {
+				position: absolute;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				color: var(--ink2);
+				letter-spacing: 0.08em;
+			}
+
+			.obs .bar {
+				grid-area: bar;
+				min-width: 0;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.4rem 1.5rem;
+				padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+				border-top: 1px solid var(--line);
+				background: #0d0d10;
+				z-index: 2;
+			}
+			.obs .time { display: flex; align-items: center; gap: 0.7rem; flex: 1 1 16rem; min-width: 0; }
+			.obs .play {
+				width: 2.4rem;
+				height: 2.4rem;
+				flex: none;
+				border-radius: 50%;
+				border: 1px solid var(--accent);
+				background: none;
+				color: var(--accent);
+				font-size: 0.9rem;
+			}
+			.obs .play:hover { background: #c9b99a22; }
+			.obs input[type='range'] { flex: 1; min-width: 0; accent-color: var(--accent); height: 2rem; }
+			.obs output { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; min-width: 3.2rem; color: var(--accent); }
+			.obs .legend { display: flex; gap: 0.35rem; overflow-x: auto; scrollbar-width: none; flex: 2 1 20rem; min-width: 0; }
+			.obs .legend::-webkit-scrollbar { display: none; }
+			.obs .legend button {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				background: none;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 0.2rem 0.7rem;
+				white-space: nowrap;
+				font-size: 0.9rem;
+				color: var(--ink2);
+			}
+			.obs .legend button i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+			.obs .legend button[aria-pressed='true'] { color: var(--ink); border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+			.obs .legend.some button[aria-pressed='false'] { opacity: 0.45; }
+
+			.obs .panel {
+				grid-area: panel;
+				width: min(27rem, 38vw);
+				border-left: 1px solid var(--line);
+				background: var(--card);
+				overflow-y: auto;
+				padding: 1.1rem 1.25rem 2rem;
+				z-index: 4;
+			}
+			.obs .panel[hidden] { display: none; }
+			.obs .panel .x, .obs .about .x {
+				float: right;
+				background: none;
+				border: 1px solid var(--line);
+				border-radius: 50%;
+				width: 2.3rem;
+				height: 2.3rem;
+				font-size: 1.3rem;
+				line-height: 1;
+				color: var(--ink2);
+			}
+			.obs .panel h2 {
+				font-size: 1.9rem;
+				line-height: 1.15;
+				margin: 0 0 0.3rem;
+				color: var(--ink);
+				text-transform: none;
+				letter-spacing: 0;
+				font-weight: 700;
+			}
+			.obs .panel .kind { color: var(--ink2); font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+			.obs .panel .kind i { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+			.obs .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 1rem 0 0.4rem; }
+			.obs .stats div { background: #1a1a1f; border-radius: 10px; padding: 0.5rem 0.4rem; text-align: center; }
+			.obs .stats b { display: block; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+			.obs .stats span { color: var(--ink2); font-size: 0.8rem; }
+			.obs .panel h3 {
+				font-size: 0.8rem;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--accent);
+				margin: 1.4rem 0 0.5rem;
+				font-weight: 700;
+			}
+			.obs .spark { display: flex; align-items: flex-end; gap: 3px; height: 4.2rem; }
+			.obs .spark div { flex: 1; min-width: 0; background: var(--c); border-radius: 3px 3px 0 0; min-height: 1px; opacity: 0.85; position: relative; }
+			.obs .spark div.zero { background: #2a2a30; height: 1px !important; }
+			.obs .sparkx { display: flex; gap: 3px; color: var(--ink3); font-size: 0.72rem; font-variant-numeric: tabular-nums; }
+			.obs .sparkx span { flex: 1; text-align: center; min-width: 0; overflow: hidden; }
+			.obs .note { color: var(--ink3); font-size: 0.82rem; margin: 0.3rem 0 0; }
+			.obs blockquote {
+				margin: 0 0 0.9rem;
+				padding: 0.1rem 0 0.1rem 0.9rem;
+				border-left: 2px solid var(--c, var(--accent));
+				color: var(--ink);
+				font-size: 1.02rem;
+			}
+			.obs blockquote mark { background: none; color: var(--accent); font-weight: 700; }
+			.obs blockquote footer { color: var(--ink2); font-size: 0.86rem; margin-top: 0.25rem; }
+			.obs .panel a { color: var(--accent); text-decoration: underline; text-decoration-color: #c9b99a66; text-underline-offset: 3px; }
+			.obs .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+			.obs .chips button {
+				background: #1a1a1f;
+				border: 1px solid var(--line);
+				border-radius: 999px;
+				padding: 0.25rem 0.75rem;
+				font-size: 0.95rem;
+			}
+			.obs .chips button:hover { border-color: var(--accent); }
+			.obs .chips button small { color: var(--ink3); margin-left: 0.3em; }
+			.obs .homes { list-style: none; margin: 0; padding: 0; }
+			.obs .homes li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border-bottom: 1px solid #1f1f24; font-size: 0.95rem; }
+			.obs .homes li span { color: var(--ink3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+			.obs .cta {
+				display: block;
+				width: 100%;
+				margin-top: 1.2rem;
+				background: none;
+				border: 1px solid var(--accent);
+				color: var(--accent);
+				border-radius: 999px;
+				padding: 0.5rem 1rem;
+			}
+			.obs .cta:hover { background: #c9b99a22; }
+
+			.obs .list { grid-area: stage; overflow: auto; padding: 0 1rem 2rem; }
+			.obs .list[hidden] { display: none; }
+			.obs .list table { border-collapse: collapse; width: 100%; max-width: 62rem; margin: 0 auto; font-variant-numeric: tabular-nums; }
+			.obs .list th { position: sticky; top: 0; background: var(--bg); padding: 0.6rem 0.4rem; border-bottom: 1px solid var(--line); text-align: right; }
+			.obs .list th.l, .obs .list td.l { text-align: left; }
+			.obs .list th button { background: none; border: 0; color: var(--accent); font-weight: 700; padding: 0; }
+			.obs .list td { padding: 0.45rem 0.4rem; border-bottom: 1px solid #1a1a1e; text-align: right; color: var(--ink2); }
+			.obs .list td.l:nth-child(2) { color: var(--ink); font-size: 1.05rem; }
+			.obs .list tr { cursor: pointer; }
+			.obs .list tbody tr:hover td { background: #15151a; }
+			.obs .list i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--c); margin-right: 0.45rem; }
+
+			.obs .about {
+				background: var(--card);
+				color: var(--ink);
+				border: 1px solid var(--line);
+				border-radius: 16px;
+				max-width: 38rem;
+				width: calc(100vw - 2rem);
+				padding: 1.4rem 1.5rem;
+				font-size: 1.05rem;
+			}
+			.obs .about::backdrop { background: #000a; backdrop-filter: blur(3px); }
+			.obs .about h2 { font-size: 0.85rem; letter-spacing: 0.12em; color: var(--accent); margin: 1rem 0 0.4rem; font-weight: 700; }
+			.obs .about p { color: var(--ink2); margin: 0 0 0.8rem; }
+			.obs .about b { color: var(--ink); }
+			.obs .about a { text-decoration: underline; }
+			.obs .about .fine { font-size: 0.9rem; color: var(--ink3); }
+
+			@media (max-width: 760px) {
+				body.obs { font-size: 16px; }
+				.obs #app { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'stage' 'bar'; }
+				.obs .top { padding: 0.45rem 0.7rem; gap: 0.4rem 0.6rem; }
+				.obs .home { display: none; }
+				.obs h1 { font-size: 1rem; }
+				.obs .brand { flex: 1; justify-content: space-between; }
+				.obs .tabs { order: 3; width: 100%; }
+				.obs .search { order: 2; margin-left: 0; flex: 1; }
+				.obs .search input { width: 100%; max-width: none; }
+				.obs .brand { flex: 0 0 100%; }
+				.obs .panel {
+					position: fixed;
+					left: 0;
+					right: 0;
+					bottom: 0;
+					width: auto;
+					max-height: 62dvh;
+					border-left: 0;
+					border-top: 1px solid #3a372f;
+					border-radius: 18px 18px 0 0;
+					box-shadow: 0 -18px 50px #000c;
+					padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+				}
+				.obs .legend { flex-basis: 100%; }
+				.obs .bar { padding: 0.35rem 0.7rem calc(0.35rem + env(safe-area-inset-bottom)); gap: 0.25rem 1rem; }
+				.obs .list table th:nth-child(4), .obs .list table td:nth-child(4),
+				.obs .list table th:nth-child(7), .obs .list table td:nth-child(7) { display: none; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.obs * { transition: none !important; }
+			}
+		</style>
+
+		<script>
+			import { start } from '../../scripts/observatory.js';
+			start('/observatory/dan.json');
+		</script>
+	</body>
+</html>
