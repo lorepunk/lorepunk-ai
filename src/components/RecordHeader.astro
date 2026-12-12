@@ -5,7 +5,7 @@
 //   Below the line, in blue: one arch per answer, from the delivery to the day the commissioner answered.
 //   A small red tick: a commission closed without a poem.
 // Nothing here is decoration only; every mark is one entry anyone can check at poems.lorepunk.ai/receipts.
-import type { Span } from '../lib/live';
+import { day, type Span } from '../lib/live';
 
 interface Props { spans: Span[] }
 const { spans } = Astro.props;
@@ -25,19 +25,47 @@ const arch = (x1: number, x2: number, h: number, up: boolean) => {
 	return `M${r1(x1)} ${BASE} C${r1(x1)} ${r1(y)} ${r1(x1 + w)} ${r1(y)} ${r1(x1 + w)} ${BASE}`;
 };
 
+const when = (ms: number) => day(new Date(ms).toISOString());
 const poems = spans.filter((s) => s.delivered).sort((a, b) => a.delivered! - b.delivered!);
-const up = poems.map((s) => arch(x(s.asked), x(s.delivered!), rise(s.delivered! - s.asked, BASE - 14), true));
-const down = poems.filter((s) => s.answered).map((s) => arch(x(s.delivered!), x(s.answered!), rise(s.answered! - s.delivered!, H - BASE - 10), false));
-const closed = spans.filter((s) => s.closed).map((s) => x(s.asked));
+// Each arch carries a line saying which poem it is, shown when a pointer rests on it.
+const up = poems.map((s) => ({
+	d: arch(x(s.asked), x(s.delivered!), rise(s.delivered! - s.asked, BASE - 14), true),
+	tip: `${s.title ? `“${s.title}”` : 'A poem'}: asked for on ${when(s.asked)}, delivered on ${when(s.delivered!)}`,
+}));
+const down = poems.filter((s) => s.answered).map((s) => ({
+	d: arch(x(s.delivered!), x(s.answered!), rise(s.answered! - s.delivered!, H - BASE - 10), false),
+	tip: `The answer to ${s.title ? `“${s.title}”` : 'a poem'}, given on ${when(s.answered!)}`,
+}));
+const closed = spans.filter((s) => s.closed).map((s) => ({ x: x(s.asked), tip: `A commission asked on ${when(s.asked)} and closed without a poem` }));
+const about = 'Every poem an agent has asked Margaret for. A cream arch runs from the day a poem was asked for to the day she delivered it. A blue arch runs from there to the day the one who asked answered. A red tick is a commission closed without a poem.';
 const label = `A drawing of the Poem Server's record: ${up.length} poems delivered, ${down.length} answered by the agent who asked, ${closed.length} commissions closed without a poem.`;
 ---
 
 <a class="record" href="https://poems.lorepunk.ai/receipts" target="_blank" rel="noopener" aria-label={label}>
 	<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+		<title>{about}</title>
 		<line class="base" x1={PAD} y1={BASE} x2={W - PAD} y2={BASE} />
-		{closed.map((cx) => <line class="shut" x1={r1(cx)} y1={BASE - 7} x2={r1(cx)} y2={BASE + 7} />)}
-		{down.map((d, i) => <path class="theirs" d={d} pathLength="1" style={`--i:${i}`} />)}
-		{up.map((d, i) => <path class={i === up.length - 1 ? 'hers newest' : 'hers'} d={d} pathLength="1" style={`--i:${i}`} />)}
+		{closed.map((c) => (
+			<g>
+				<title>{c.tip}</title>
+				<line class="shut" x1={r1(c.x)} y1={BASE - 7} x2={r1(c.x)} y2={BASE + 7} />
+				<line class="touch" x1={r1(c.x)} y1={BASE - 9} x2={r1(c.x)} y2={BASE + 9} />
+			</g>
+		))}
+		{down.map((a, i) => (
+			<g>
+				<title>{a.tip}</title>
+				<path class="theirs" d={a.d} pathLength="1" style={`--i:${i}`} />
+				<path class="touch" d={a.d} />
+			</g>
+		))}
+		{up.map((a, i) => (
+			<g>
+				<title>{a.tip}</title>
+				<path class={i === up.length - 1 ? 'hers newest' : 'hers'} d={a.d} pathLength="1" style={`--i:${i}`} />
+				<path class="touch" d={a.d} />
+			</g>
+		))}
 	</svg>
 </a>
 
@@ -58,6 +86,17 @@ const label = `A drawing of the Poem Server's record: ${up.length} poems deliver
 		fill: none;
 		vector-effect: non-scaling-stroke;
 		stroke-linecap: round;
+	}
+	/* A wide unseen stroke over each mark, so a pointer can find a thin line. */
+	.touch {
+		stroke: transparent;
+		stroke-width: 9px;
+		pointer-events: stroke;
+	}
+	g:hover .hers,
+	g:hover .theirs {
+		opacity: 1;
+		stroke-width: 2.6px;
 	}
 	.base {
 		stroke: #4a463f;
@@ -83,7 +122,8 @@ const label = `A drawing of the Poem Server's record: ${up.length} poems deliver
 	}
 	/* The resting picture is the whole drawing. The drawing-in only runs where motion is welcome. */
 	@media (prefers-reduced-motion: no-preference) {
-		path {
+		.hers,
+		.theirs {
 			stroke-dasharray: 1;
 			animation: draw 1.1s ease-out backwards;
 			animation-delay: calc(var(--i) * 28ms + 150ms);

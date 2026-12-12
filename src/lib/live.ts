@@ -41,7 +41,7 @@ export interface PoemServerLive {
 	spans: Span[];
 }
 
-export interface Span { asked: number; delivered?: number; answered?: number; closed?: number }
+export interface Span { asked: number; delivered?: number; answered?: number; closed?: number; title?: string }
 
 async function readPoemServer(): Promise<PoemServerLive | null> {
 	try {
@@ -55,6 +55,7 @@ async function readPoemServer(): Promise<PoemServerLive | null> {
 				delivered: r.delivered ? Date.parse(r.delivered.at) : undefined,
 				answered: r.answers?.length ? Date.parse(r.answers[0].at) : undefined,
 				closed: r.closed && !r.delivered ? Date.parse(r.closed.at) : undefined,
+				title: r.delivered?.title,
 			})),
 		};
 
