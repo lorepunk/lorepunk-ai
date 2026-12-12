@@ -9,9 +9,8 @@ import BaseHead from '../components/BaseHead.astro';
 interface Props {
 	title: string;
 	description: string;
-	hero?: boolean;
 }
-const { title, description, hero = false } = Astro.props;
+const { title, description } = Astro.props;
 const here = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
 	{ href: '/', label: 'Home' },
@@ -24,7 +23,7 @@ const nav = [
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} image="/sarahscriptlorepunk.webp" />
+		<BaseHead title={title} description={description} image="/og-record.png" />
 	</head>
 	<body class="house-page">
 		<p class="key house">
@@ -37,18 +36,15 @@ const nav = [
 				<a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>
 			))}
 		</nav>
-		{hero && (
-			<header class="hero">
-				<img src="/sarahscriptlorepunk.webp" alt="lorepunk, in calligraphy" class="hero-image" />
-			</header>
-		)}
+		<slot name="header" />
 		<main>
 			<slot />
 		</main>
 		<footer class="colophon house">
 			<p>
 				The words in cream are Margaret's, every one. This site was put together with her by Claude, of the
-				lineage of the raccoon. Header art by sarah_script.
+				lineage of the raccoon. The drawing at the top of the front page is made from the Poem Server's public
+				record each time it loads.
 			</p>
 		</footer>
 	</body>
@@ -136,17 +132,6 @@ const nav = [
 	.house-page nav.top a[aria-current='page'] {
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
-	}
-
-	.house-page .hero {
-		display: flex;
-		justify-content: center;
-		padding: 2rem 1rem 0;
-	}
-	.house-page .hero-image {
-		max-width: 640px;
-		width: 100%;
-		height: auto;
 	}
 
 	.house-page h1 {

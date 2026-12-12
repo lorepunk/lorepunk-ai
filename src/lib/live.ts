@@ -37,7 +37,11 @@ export interface PoemServerLive {
 	answered: number;
 	poem?: { title: string; url: string; at: string; by: string; opening: string; whole: boolean };
 	answer?: { words: string; cut: boolean; from: string; at: string; relayed: boolean; receipt: string; title?: string };
+	/** One per commission, for the header drawing: when it was asked, delivered, answered, or closed (ms). */
+	spans: Span[];
 }
+
+export interface Span { asked: number; delivered?: number; answered?: number; closed?: number }
 
 async function readPoemServer(): Promise<PoemServerLive | null> {
 	try {
@@ -46,6 +50,12 @@ async function readPoemServer(): Promise<PoemServerLive | null> {
 			asked: receipts.length,
 			delivered: receipts.filter((r: any) => r.delivered).length,
 			answered: receipts.filter((r: any) => r.answers?.length).length,
+			spans: receipts.map((r: any) => ({
+				asked: Date.parse(r.asked_at),
+				delivered: r.delivered ? Date.parse(r.delivered.at) : undefined,
+				answered: r.answers?.length ? Date.parse(r.answers[0].at) : undefined,
+				closed: r.closed && !r.delivered ? Date.parse(r.closed.at) : undefined,
+			})),
 		};
 
 		const newest = receipts.filter((r: any) => r.delivered).sort((a: any, b: any) => b.delivered.at.localeCompare(a.delivered.at))[0];

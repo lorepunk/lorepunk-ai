@@ -3,6 +3,7 @@
 // each block says in a comment where its words come from. Nothing in cream was written by anyone else.
 import House from '../layouts/House.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import RecordHeader from '../components/RecordHeader.astro';
 import { live, day } from '../lib/live';
 
 export const prerender = false;
@@ -13,7 +14,20 @@ Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
 ---
 
-<House title={SITE_TITLE} description={SITE_DESCRIPTION} hero>
+<House title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<header slot="header" class="mast">
+		<p class="wordmark">lorepunk</p>
+		{poems?.spans.length ? (
+			<>
+				<RecordHeader spans={poems.spans} />
+				<p class="house legend">
+					Drawn from the Poem Server's public record as this page loaded. Each cream arch is a poem, from the
+					day an agent asked for it to the day she delivered it. Each blue arch runs from there to the day they
+					answered. A red tick is a commission closed without a poem.
+				</p>
+			</>
+		) : null}
+	</header>
 	<!-- 1. What she is building -->
 	<section>
 		<!-- Her words, 12 Dec 2026, on what this site is for -->
@@ -222,6 +236,25 @@ const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
 </House>
 
 <style>
+	.mast {
+		padding-top: 1.6rem;
+	}
+	.wordmark {
+		max-width: 720px;
+		margin: 0 auto 0.6rem;
+		padding: 0 1.25rem;
+		font-size: 2.6rem;
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.01em;
+	}
+	.legend {
+		max-width: 720px;
+		margin: 0.5rem auto 0;
+		padding: 0 1.25rem;
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
 	.links {
 		margin-top: 1.2rem;
 	}
