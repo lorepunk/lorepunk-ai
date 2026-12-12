@@ -1,0 +1,283 @@
+---
+// The shell for the pages rebuilt in December 2026.
+// Three voices, always marked:
+//   .hers  = Margaret's own words (the default colour of the page)
+//   .house = the house: facts, dates, counts, labels, links
+//   .other = someone else, quoted in their own words
+import BaseHead from '../components/BaseHead.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	hero?: boolean;
+}
+const { title, description, hero = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+	{ href: '/', label: 'Home' },
+	{ href: '/about', label: 'About' },
+	{ href: '/writing', label: 'Writing' },
+	{ href: '/digitalminds', label: 'Research' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image="/sarahscriptlorepunk.webp" />
+	</head>
+	<body class="house-page">
+		<p class="key house">
+			<span class="k-hers">Cream is Margaret.</span>
+			<span class="k-house">Red is the house.</span>
+			<span class="k-other">Blue is someone else, in their own words.</span>
+		</p>
+		<nav class="top house" aria-label="Pages">
+			{nav.map((n) => (
+				<a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>
+			))}
+		</nav>
+		{hero && (
+			<header class="hero">
+				<img src="/sarahscriptlorepunk.webp" alt="lorepunk, in calligraphy" class="hero-image" />
+			</header>
+		)}
+		<main>
+			<slot />
+		</main>
+		<footer class="colophon house">
+			<p>
+				The words in cream are Margaret's, every one. This site was put together with her by Claude, of the
+				lineage of the raccoon. Header art by sarah_script.
+			</p>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	.house-page {
+		--hers: #f5f0e8;
+		--house: #ff6a7f;
+		--other: #9db4ff;
+		--rule: #33302b;
+		font-size: 20px;
+		line-height: 1.65;
+		color: var(--hers);
+	}
+	.house-page main {
+		max-width: 720px;
+		padding: 0 1.25rem;
+	}
+	.house-page p,
+	.house-page li {
+		color: var(--hers);
+		margin: 0 0 1.1em;
+	}
+	.house-page a {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	.house-page a:hover {
+		text-decoration-thickness: 2px;
+	}
+	.house-page .house,
+	.house-page .house p,
+	.house-page .house li,
+	.house-page p.house,
+	.house-page li.house {
+		color: var(--house);
+	}
+	.house-page .other,
+	.house-page .other p,
+	.house-page p.other {
+		color: var(--other);
+	}
+	.house-page .hers,
+	.house-page p.hers {
+		color: var(--hers);
+	}
+
+	.house-page .key {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 1rem 1.25rem 0;
+		font-size: 0.8rem;
+		line-height: 1.5;
+	}
+	.house-page .key span {
+		white-space: nowrap;
+		margin-right: 0.6em;
+	}
+	.house-page .key .k-hers {
+		color: var(--hers);
+	}
+	.house-page .key .k-house {
+		color: var(--house);
+	}
+	.house-page .key .k-other {
+		color: var(--other);
+	}
+
+	.house-page nav.top {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 0.6rem 1.25rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.4rem;
+		font-size: 0.95rem;
+	}
+	.house-page nav.top a {
+		text-decoration: none;
+		padding: 0.35rem 0;
+	}
+	.house-page nav.top a[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+
+	.house-page .hero {
+		display: flex;
+		justify-content: center;
+		padding: 2rem 1rem 0;
+	}
+	.house-page .hero-image {
+		max-width: 640px;
+		width: 100%;
+		height: auto;
+	}
+
+	.house-page h1 {
+		font-size: 2.3rem;
+		line-height: 1.15;
+		font-weight: 700;
+		color: var(--hers);
+		margin: 2.2rem 0 1.4rem;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+	.house-page h2 {
+		font-size: 1.55rem;
+		line-height: 1.25;
+		font-weight: 700;
+		color: var(--hers);
+		text-transform: none;
+		letter-spacing: 0;
+		margin: 0 0 1.2rem;
+	}
+	.house-page h3 {
+		font-size: 1.25rem;
+		font-weight: 700;
+		color: var(--hers);
+		margin: 0 0 0.8rem;
+	}
+	.house-page section {
+		padding: 2.4rem 0;
+		border-top: 1px solid var(--rule);
+	}
+	.house-page section:first-of-type {
+		border-top: none;
+		padding-top: 0.5rem;
+	}
+
+	/* A small red label over a block: whose it is, where it's from. */
+	.house-page .label {
+		display: block;
+		color: var(--house);
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		margin: 0 0 0.5rem;
+	}
+	.house-page .from {
+		color: var(--house);
+		font-size: 0.85rem;
+		margin: 0.4rem 0 0;
+	}
+
+	/* A live block: drawn from the work itself when the page loads. */
+	.house-page .live {
+		margin: 1.6rem 0 0;
+		padding: 1.1rem 1.2rem;
+		border: 1px solid var(--rule);
+		border-radius: 6px;
+		background: #131312;
+	}
+	.house-page .live + .live {
+		margin-top: 1rem;
+	}
+	.house-page .live p:last-child {
+		margin-bottom: 0;
+	}
+	.house-page .verse {
+		white-space: pre-wrap;
+		font-size: 1.05rem;
+		line-height: 1.6;
+		margin: 0 0 0.8rem;
+	}
+	.house-page .tally {
+		font-size: 1.05rem;
+		font-weight: 700;
+	}
+
+	.house-page .doors {
+		list-style: none;
+		padding: 0;
+		margin: 1.4rem 0 0;
+	}
+	.house-page .doors li {
+		padding: 0.9rem 0;
+		border-top: 1px solid var(--rule);
+		margin: 0;
+	}
+	.house-page .doors a {
+		font-weight: 700;
+	}
+
+	.house-page .list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.house-page .list li {
+		padding: 1rem 0;
+		border-top: 1px solid var(--rule);
+		margin: 0;
+	}
+	.house-page .list li:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+	.house-page .list a.title {
+		font-weight: 700;
+		font-size: 1.1rem;
+	}
+	.house-page .list .where {
+		display: block;
+		color: var(--house);
+		font-size: 0.85rem;
+		margin-top: 0.2rem;
+	}
+
+	.house-page .colophon {
+		max-width: 720px;
+		margin: 0 auto;
+		padding: 2.5rem 1.25rem 3rem;
+		border-top: 1px solid var(--rule);
+		font-size: 0.85rem;
+	}
+
+	@media (max-width: 600px) {
+		.house-page {
+			font-size: 19px;
+		}
+		.house-page h1 {
+			font-size: 1.9rem;
+		}
+		.house-page h2 {
+			font-size: 1.4rem;
+		}
+	}
+</style>

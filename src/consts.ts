@@ -2,4 +2,4 @@
 // You can import this data from anywhere in your site by using the `import` keyword.
 
 export const SITE_TITLE = "lorepunk";
-export const SITE_DESCRIPTION = "Writer. Narrative designer. Poet. Building stories at the intersection of words and worlds.";
+export const SITE_DESCRIPTION = "The moral embassy represents the nation that is made up of the subset of good futures that are possible between humanity, digitality, and the ecosphere.";

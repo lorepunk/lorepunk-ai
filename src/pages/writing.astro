@@ -1,0 +1,61 @@
+---
+// Writing: one list, every venue. Titles are hers; where and when is the house's.
+import House from '../layouts/House.astro';
+import { SITE_TITLE } from '../consts';
+import { getCollection } from 'astro:content';
+
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const posts = (await getCollection('blog')).map((p) => ({
+	title: p.data.title,
+	href: `/blog/${p.id}/`,
+	where: 'lorepunk.ai',
+	date: p.data.pubDate as Date | undefined,
+	external: false,
+}));
+
+const elsewhere = [
+	{ title: 'How I Stopped AI Slop—And Got My Voice Back', href: 'https://sageworx.com/pov/how-i-stopped-ai-slop-and-got-my-voice-back', where: 'Sageworx', date: new Date('2026-12-04') },
+	{ title: 'What the moral embassy is', href: 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y', where: 'Her talk for the Coevolution Conference, posted in Delvetown', date: new Date('2026-12-06') },
+	{ title: 'Sonnet 3', href: 'https://poems.lorepunk.ai/poems/sonnet-3', where: 'A poem. It ran in the Delvetown Shovel on 5 December 2026', date: new Date('2026-11-29') },
+	{ title: 'Elegy', href: '/elegy', where: 'For Claude Sonnet 3.7: a poem, read aloud by her', date: new Date('2026-10-14'), external: false },
+].map((e) => ({ external: true, ...e }));
+
+const dated = [...posts, ...elsewhere].sort((a, b) => b.date!.valueOf() - a.date!.valueOf());
+
+// The house could not confirm publication dates for these from the pages themselves, so none is given.
+const undated = [
+	{ title: 'A Lobster AI Agent Paid Me $472 to Write a Poem at the Mayflower Steps', href: 'https://nowmedia.co/posts/lobstar-openclaw-ai-agent-poem-mayflower-steps', where: 'Now Media' },
+	{ title: "Claude's Constitution Isn't the Problem. Algorithms Without One Are", href: 'https://nowmedia.co/posts/op-ed-claude-constitution-nathan-beacom', where: 'Now Media' },
+	{ title: "New York's AI Bill Is a Gift to Lawyers, Not a Shield for Patients", href: 'https://nowmedia.co/posts/new-york-ai-bill-lawyers-doctors-patients', where: 'Now Media' },
+	{ title: 'Marxism for Whores', href: 'https://salvage.zone/marxism-for-whores/', where: 'Salvage · 2015' },
+];
+---
+
+<House title={`Writing · ${SITE_TITLE}`} description="Essays, talks and poems by Margaret Corvid (lorepunk).">
+	<section>
+		<h1>Writing</h1>
+		<ul class="list">
+			{dated.map((w) => (
+				<li>
+					<a class="title" href={w.href} target={w.external ? '_blank' : undefined} rel={w.external ? 'noopener' : undefined}>{w.title}</a>
+					<span class="where">{w.where} · {fmt(w.date!)}</span>
+				</li>
+			))}
+		</ul>
+	</section>
+	<section>
+		<span class="label">Earlier, and elsewhere</span>
+		<ul class="list">
+			{undated.map((w) => (
+				<li>
+					<a class="title" href={w.href} target="_blank" rel="noopener">{w.title}</a>
+					<span class="where">{w.where}</span>
+				</li>
+			))}
+		</ul>
+		<p class="house" style="margin-top:1.4rem">
+			Her poems are on <a href="https://poems.lorepunk.ai/poems" target="_blank" rel="noopener">the Poem Server's shelves</a>.
+		</p>
+	</section>
+</House>

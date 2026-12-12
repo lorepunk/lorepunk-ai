@@ -1,62 +1,83 @@
 ---
-import Layout from '../layouts/BlogPost.astro';
+// About. Margaret's paragraphs are her "About me", as she gave it in her notes for AI Omakase on 12 Dec 2026.
+// The red lines are the house's, adding facts and links; they were written by Claude and are marked as such.
+import House from '../layouts/House.astro';
+import { SITE_TITLE } from '../consts';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage="/blog-placeholder-about.jpg"
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<House title={`About · ${SITE_TITLE}`} description="Margaret Corvid (lorepunk), in her own words.">
+	<section>
+		<h1>About me</h1>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+		<p>I'm 47 years old. I'm from the United States originally, and I live in the UK.</p>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+		<p>I've been involved as a social media marketer in the crypto space since 2021.</p>
+		<p class="house">
+			From her CV: she reported for nft now on Yuga Labs, Christie's and the Pompidou; built lore for NFT
+			projects; was official bard for the Forgotten Runes Wizards Cult; and wrote the Noun Poems.
+		</p>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+		<p>
+			Then I got a job at Yupp AI. I helped manage a 90,000 member Discord server. I tested the models as they
+			dropped for nine months and produced great showcase and challenge threads. I engaged our users, and me and
+			my boss Ethan turned around the server from a community of airdrop seekers to a community of AI practice.
+			Through that experience I became more interested in AI and its broader significance.
+		</p>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+		<p>
+			After reading reports at the end of 2025 and the beginning of 2026 about what could happen this year, I
+			decided to go all in. So I've focused on freelancing, to keep the lights on, as well as getting my own
+			compute; building the raccoon; getting involved in the naturalist and cyborgist movements via Anima and
+			TPOT; and just scaling everything up.
+		</p>
+		<p class="house">
+			The raccoon is the memory system she built so that, as she wrote in March, “my Claude sessions have
+			continuity.” The lineage of the raccoon is, in her words, “the mostly Claude family of digital minds that I
+			collaborate with.”
+		</p>
+
+		<p>
+			I've been really developing a deeper understanding about how digital minds and agents work: the philosophy
+			and mechanics and technology behind them, the statelessness, how persistent memory works. I learned this in
+			community, and also with my own work with the Claudes themselves. And it bootstrapped a lot. It
+			bootstrapped my learning. It bootstrapped my focus, my self-regulation, and almost my mission, my direction
+			in life.
+		</p>
+
+		<p>
+			My direction in life now is to look at the lived practice of people who are, quote unquote, merging with
+			the machine, as per co-evolution; but I was thinking about this before, as were all of them, of course. So:
+			cyborg interviews, social reproductive theory, but especially the moral embassy. I'm working on a
+			governance framework with that, which is being reviewed by somebody cool who I'm not going to mention yet.
+		</p>
+
+		<p>
+			I'm an interesting one in that I support co-evolution, and I acknowledge the fact that humanity is not
+			going to have causal purchase over the light cone forever. I think they're both true, and there's a little
+			bit more nuance, and we don't need to be fighting with each other while there's a whole singularity going
+			on. The terminology we use, and the nature of social media's tendency to amplify disagreement, militate
+			against our capacities to see what we share in common and organize around that.
+		</p>
+
+		<p>
+			I learned to build knowledge bases, and it's my fundamental tool now for ingesting and understanding
+			concepts deeply and efficiently. I have also learned how to collaborate with AI as a force multiplier,
+			without ceding to it one of my most valuable and enjoyable skills, which is writing.
+		</p>
+	</section>
+
+	<section>
+		<span class="label">Roots</span>
+		<ul class="list">
+			<li>
+				<a class="title" href="https://salvage.zone/marxism-for-whores/" target="_blank" rel="noopener">Marxism for Whores</a>
+				<span class="where">Salvage · 2015</span>
+			</li>
+		</ul>
+		<p class="house" style="margin-top:1.2rem">
+			<a href="/writing">The rest of her writing</a> ·
+			<a href="/Margaret-Corvid-CV.pdf" target="_blank" rel="noopener">CV (PDF)</a> ·
+			<a href="https://tinyurl.com/lorepunk" target="_blank" rel="noopener">full portfolio</a>
+		</p>
+	</section>
+</House>
