@@ -129,13 +129,17 @@ async function readGaberil(): Promise<GaberilLive | null> {
 
 // Both records are read at most once every five minutes per running copy of the site,
 // so a busy front page does not lean on the computer the works live on.
+// A read that fails is tried once more; if it fails again, the last good copy is shown rather than nothing.
 const FRESH = 5 * 60 * 1000;
 let kept: { at: number; poems: PoemServerLive | null; gaberil: GaberilLive | null } | null = null;
 
+const twice = async <T>(read: () => Promise<T | null>): Promise<T | null> => (await read()) ?? (await read());
+
 export async function live(): Promise<{ poems: PoemServerLive | null; gaberil: GaberilLive | null }> {
-	if (kept && Date.now() - kept.at < FRESH) return kept;
-	const [poems, gaberil] = await Promise.all([readPoemServer(), readGaberil()]);
-	// A failed read is not kept, so the next visitor tries again.
-	if (poems && gaberil) kept = { at: Date.now(), poems, gaberil };
-	return { poems, gaberil };
+	if (kept && kept.poems && kept.gaberil && Date.now() - kept.at < FRESH) return kept;
+	const [poems, gaberil] = await Promise.all([twice(readPoemServer), twice(readGaberil)]);
+	const now = { poems: poems ?? kept?.poems ?? null, gaberil: gaberil ?? kept?.gaberil ?? null };
+	// Only a whole fresh read resets the clock, so a failed one is tried again by the next visitor.
+	kept = { at: poems && gaberil ? Date.now() : 0, ...now };
+	return now;
 }
