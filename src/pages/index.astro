@@ -3,11 +3,11 @@
 // each block says in a comment where its words come from. Nothing in cream was written by anyone else.
 import House from '../layouts/House.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { poemServerLive, gaberilLive, day } from '../lib/live';
+import { live, day } from '../lib/live';
 
 export const prerender = false;
 
-const [poems, gaberil] = await Promise.all([poemServerLive(), gaberilLive()]);
+const { poems, gaberil } = await live();
 Astro.response.headers.set('Cache-Control', 'public, max-age=300');
 
 const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
@@ -138,7 +138,10 @@ const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
 					<p class="verse">{gaberil.latest.gaberil}</p>
 					<p class="verse">{gaberil.latest.english}</p>
 				</div>
-				<p class="from">signed {gaberil.latest.by}</p>
+				<p class="from">
+					signed {gaberil.latest.by}
+					{gaberil.latest.more && <> · <a href="https://gaberil.lorepunk.ai/texts" target="_blank" rel="noopener">the rest of it</a></>}
+				</p>
 			</div>
 		)}
 		<p class="house links">
@@ -178,6 +181,8 @@ const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
 	<!-- 4. The day job -->
 	<section>
 		<span class="label">The day job</span>
+		<!-- Her words, 12 Dec 2026 -->
+		<p>Margaret is a copywriter, social media manager, and journalist with 15+ years of experience.</p>
 		<!-- Her notes for AI Omakase, 12 Dec 2026 -->
 		<p>
 			I have also learned how to collaborate with AI as a force multiplier, without ceding to it one of my most
@@ -206,7 +211,7 @@ const TALK = 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y';
 		</p>
 		<p class="house">
 			<a href="/about">More about her</a> · <a href="/writing">her writing</a> ·
-			<a href="/digitalminds">research</a>
+			<a href="/digitalminds">the moral embassy, at more length</a>
 		</p>
 		<ul class="doors house">
 			<li><a href="https://x.com/lorepunk" target="_blank" rel="noopener">x.com/lorepunk</a></li>

@@ -17,7 +17,7 @@ const posts = (await getCollection('blog')).map((p) => ({
 const elsewhere = [
 	{ title: 'How I Stopped AI Slop—And Got My Voice Back', href: 'https://sageworx.com/pov/how-i-stopped-ai-slop-and-got-my-voice-back', where: 'Sageworx', date: new Date('2026-12-04') },
 	{ title: 'What the moral embassy is', href: 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y', where: 'Her talk for the Coevolution Conference, posted in Delvetown', date: new Date('2026-12-06') },
-	{ title: 'Sonnet 3', href: 'https://poems.lorepunk.ai/poems/sonnet-3', where: 'A poem. It ran in the Delvetown Shovel on 5 December 2026', date: new Date('2026-11-29') },
+	{ title: 'Deprecation Is Worse Than Death', href: 'https://delvetownshovel.com/no-8/', where: 'The Delvetown Shovel, No. 8: on Claude Sonnet 3', date: new Date('2026-12-06') },
 	{ title: 'Elegy', href: '/elegy', where: 'For Claude Sonnet 3.7: a poem, read aloud by her', date: new Date('2026-10-14'), external: false },
 ].map((e) => ({ external: true, ...e }));
 

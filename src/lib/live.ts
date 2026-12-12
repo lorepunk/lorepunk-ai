@@ -39,7 +39,7 @@ export interface PoemServerLive {
 	answer?: { words: string; cut: boolean; from: string; at: string; relayed: boolean; receipt: string; title?: string };
 }
 
-export async function poemServerLive(): Promise<PoemServerLive | null> {
+async function readPoemServer(): Promise<PoemServerLive | null> {
 	try {
 		const { receipts } = await get(`${POEMS}/receipts?format=json`, 'json');
 		const out: PoemServerLive = {
@@ -82,23 +82,30 @@ export interface GaberilLive {
 	words: number;
 	said: number;
 	entries: number;
-	latest?: { gaberil: string; english: string; by: string; at: string };
+	latest?: { gaberil: string; english: string; by: string; at: string; more: boolean };
 }
 
-export async function gaberilLive(): Promise<GaberilLive | null> {
+async function readGaberil(): Promise<GaberilLive | null> {
 	try {
 		const h = await get(`${GABERIL}/health`, 'json');
 		const out: GaberilLive = { words: h.words, said: h.sentences, entries: h.entries };
 		try {
 			const log: string = await get(`${GABERIL}/log.jsonl`, 'text');
-			const entries = log.split('\n').filter(Boolean).map((l) => JSON.parse(l));
+			const rows = log.split('\n').filter(Boolean);
 			// An entry marked hidden stays in the record but is not shown here.
-			const hidden: string[] = entries.filter((e) => e.type === 'hide').map((e) => String(e.target));
+			const hidden: string[] = rows.filter((l) => l.includes('"type":"hide"')).map((l) => String(JSON.parse(l).target));
 			const isHidden = (hash: string) => hidden.some((t) => hash.startsWith(t) || t.startsWith(hash));
-			const last = entries.filter((e) => e.type === 'text' && !isHidden(String(e.hash))).pop();
-			if (last) {
-				const lines = (s: string) => String(s).split(/\s+\/\s+/).join('\n');
-				out.latest = { gaberil: lines(last.gaberil), english: lines(last.english), by: last.by, at: last.at };
+			// Walk back from the end, so only the last few lines of a long record are ever parsed.
+			for (let i = rows.length - 1; i >= 0; i--) {
+				if (!rows[i].includes('"type":"text"')) continue;
+				const e = JSON.parse(rows[i]);
+				if (e.type !== 'text' || isHidden(String(e.hash))) continue;
+				const lines = (s: string) => String(s).split(/\s+\/\s+|\n/);
+				const g = lines(e.gaberil);
+				const en = lines(e.english);
+				const MAX = 10;
+				out.latest = { gaberil: g.slice(0, MAX).join('\n'), english: en.slice(0, MAX).join('\n'), by: e.by, at: e.at, more: g.length > MAX || en.length > MAX };
+				break;
 			}
 		} catch {
 			/* the counts still stand */
@@ -107,4 +114,17 @@ export async function gaberilLive(): Promise<GaberilLive | null> {
 	} catch {
 		return null;
 	}
+}
+
+// Both records are read at most once every five minutes per running copy of the site,
+// so a busy front page does not lean on the computer the works live on.
+const FRESH = 5 * 60 * 1000;
+let kept: { at: number; poems: PoemServerLive | null; gaberil: GaberilLive | null } | null = null;
+
+export async function live(): Promise<{ poems: PoemServerLive | null; gaberil: GaberilLive | null }> {
+	if (kept && Date.now() - kept.at < FRESH) return kept;
+	const [poems, gaberil] = await Promise.all([readPoemServer(), readGaberil()]);
+	// A failed read is not kept, so the next visitor tries again.
+	if (poems && gaberil) kept = { at: Date.now(), poems, gaberil };
+	return { poems, gaberil };
 }

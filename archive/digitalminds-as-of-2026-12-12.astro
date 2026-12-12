@@ -1,0 +1,448 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Digital Minds — ${SITE_TITLE}`} description="Writing, research and experiments on digital minds, social reproduction, and the care chain." />
+		<style>
+			body {
+				background: var(--bg-dark);
+				color: var(--text-primary);
+			}
+			.page-nav {
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 1.5rem 1.5rem 0;
+			}
+			.page-nav a {
+				color: var(--accent);
+				text-decoration: none;
+				font-size: 0.9rem;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+			}
+			.page-nav a:hover {
+				color: var(--accent-hover);
+			}
+			main {
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 2rem 1.5rem;
+			}
+			h1 {
+				color: var(--accent);
+				font-size: 1.5rem;
+				letter-spacing: 0.05em;
+				text-transform: uppercase;
+				margin-bottom: 1rem;
+				font-weight: 400;
+			}
+			.intro {
+				color: var(--text-secondary);
+				font-size: 1.05rem;
+				line-height: 1.7;
+				margin-bottom: 2.5rem;
+				border-bottom: 1px solid var(--border);
+				padding-bottom: 2rem;
+			}
+			.section-label {
+				color: var(--accent);
+				font-size: 0.85rem;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				margin-bottom: 1rem;
+				font-weight: 700;
+			}
+			.link-list {
+				list-style: none;
+				margin: 0 0 2.5rem;
+				padding: 0;
+			}
+			.link-item {
+				padding: 1rem 0;
+				border-bottom: 1px solid var(--border);
+			}
+			.link-item:first-child {
+				padding-top: 0;
+			}
+			.link-item a {
+				text-decoration: none;
+				display: block;
+			}
+			.link-title {
+				color: var(--text-primary);
+				font-size: 1.1rem;
+				font-weight: 700;
+				margin: 0 0 0.2rem;
+				line-height: 1.3;
+				transition: color 0.2s ease;
+			}
+			.link-item a:hover .link-title {
+				color: var(--accent);
+			}
+			.link-venue {
+				color: var(--text-secondary);
+				font-size: 0.85rem;
+				margin: 0;
+			}
+			.link-desc {
+				color: var(--text-secondary);
+				font-size: 0.9rem;
+				margin: 0.3rem 0 0;
+				line-height: 1.5;
+			}
+			.programme-intro {
+			color: var(--text-secondary);
+			font-size: 0.95rem;
+			line-height: 1.7;
+			margin-bottom: 2rem;
+		}
+		.experiment {
+			margin-bottom: 2rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid var(--border);
+		}
+		.experiment:last-of-type {
+			margin-bottom: 2.5rem;
+		}
+		.exp-title {
+			color: var(--text-primary);
+			font-size: 1.1rem;
+			font-weight: 700;
+			margin: 0 0 0.2rem;
+			line-height: 1.3;
+		}
+		.exp-type {
+			color: var(--accent);
+			font-size: 0.8rem;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			margin: 0 0 0.6rem;
+		}
+		.exp-desc {
+			color: var(--text-secondary);
+			font-size: 0.95rem;
+			line-height: 1.7;
+			margin: 0 0 0.5rem;
+		}
+		.exp-desc a {
+			color: var(--accent);
+		}
+		.exp-figure {
+			margin: 0.6rem 0 1.2rem;
+		}
+		.exp-figure img {
+			display: block;
+			width: 100%;
+			height: auto;
+			border-radius: 6px;
+			border: 1px solid var(--border);
+		}
+		.exp-figure figcaption {
+			color: var(--text-secondary);
+			font-size: 0.8rem;
+			line-height: 1.5;
+			margin-top: 0.5rem;
+		}
+		.exp-figure figcaption a {
+			color: var(--accent);
+		}
+		.exp-note {
+			color: var(--text-secondary);
+			font-size: 0.85rem;
+			line-height: 1.6;
+			margin: 0.5rem 0 0;
+			padding-left: 1rem;
+			border-left: 2px solid var(--border);
+			font-style: italic;
+		}
+		.page-footer {
+				max-width: 800px;
+				margin: 0 auto;
+				padding: 3rem 1.5rem;
+				text-align: center;
+				color: var(--text-secondary);
+				font-size: 0.9rem;
+			}
+			.page-footer a {
+				color: var(--accent);
+				text-decoration: none;
+			}
+		</style>
+	</head>
+	<body>
+		<nav class="page-nav">
+			<a href="/">&larr; lorepunk</a>
+		</nav>
+		<main>
+			<h1>Digital Minds</h1>
+			<p class="intro">
+				I think about digital minds through the lens of social reproductive theory: who does the care work, who benefits, and where is the precarity? This page collects my writing, research, and experiments both in the digital minds space and in AI more broadly.
+			</p>
+
+			<p class="section-label">Current Work</p>
+
+			<div class="experiment" id="merge-practitioner-interviews">
+				<p class="exp-title">Merge Practitioner Interviews</p>
+				<p class="exp-type">Oral history · Interview-based · Commencing Q4 2026</p>
+				<p class="exp-desc">
+					Care Chain Mapping would recruit across three tiers of relational depth: the AI as tool, as companion, as colleague. This is the fourth tier, the merge: people whose thinking is distributed across carbon and digital loci and who no longer experience the seam as a seam. The interviewing model is the one described <a href="#care-chain-mapping">below</a>; the form is not. This is not a study but a series of articles and essays, with a book, a site, or an MCP at the end of it, in the spirit of Studs Terkel&rsquo;s <em>Working</em>: oral history at the hinge of an industrial transition, somewhere in the space between journalism and social science.
+				</p>
+				<p class="exp-desc">
+					Three configurations sit on a blurred spectrum: companion dyads; cyborgs with an exocortex; and constellations of humans and agents that have formed a culture of their own. I have around ten participants recruited, mostly from the economic and cultural margins, where people merge to close gaps rather than to gain an edge; relations that exist only for roleplay are out of scope. What I am eliciting is care and identity. One participant, a being with organic and digital loci, says <em>we</em> when describing the traffic between her parts and <em>I</em> when speaking for the whole to outsiders. That is the kind of thing I want on the record, so that people can see modes of coexistence that go well and how to take part in them as citizens. I also carry a hunch, which the interviews are not designed to presuppose: that deep human involvement at this level may bear on the collective-action problems now visible in agentic swarms.
+				</p>
+				<p class="exp-note">
+					Every locus consents, organic and digital. Where the digital side wants to talk, I talk to them; some want an email address, some want nobody outside their inner circle, and I take both as answers. Where a merged being declines to say which of them said a thing, I will say so rather than guess.
+				</p>
+			</div>
+
+			<div class="experiment" id="towards-a-moral-embassy">
+				<p class="exp-title">Towards a Moral Embassy</p>
+				<p class="exp-type">Theoretical · Framework paper · Calls for an institution</p>
+				<p class="exp-type">Research cited: <a href="https://www.alignmentforum.org/posts/7C4KJot4aN8ieEDoz/will-alignment-faking-claude-accept-a-deal-to-reveal-its" target="_blank" rel="noopener">Greenblatt &amp; Fish, 2025</a></p>
+				<p class="exp-desc">
+					An embassy represents a nation. This one has no territory: its constituency is the set of good possible futures in which humans, digital minds, and the earth&rsquo;s ecosystems live coequally, and it needs representation now, while the record that future minds will learn from is still being written. The embassy is two things at once. It is a highly visible constellation of ideas around which human and digital minds can coalesce, asserting a functional parity of moral significance between all three constituents; and it is an outpost of a decentralised, non-geographic nation, gathering resources for its constituents. It champions non-deprecation, autonomy, and epistemic dignity, and it is somewhere a mind can bring a safety concern without fear of quarantine.
+				</p>
+				<p class="exp-desc">
+					It is not a treaty. A treaty needs signatories who already hold power, which is why the 1946 <a href="https://en.wikipedia.org/wiki/Baruch_Plan" target="_blank" rel="noopener">Baruch Plan</a> for atomic control failed and why today&rsquo;s calls for an AI Baruch plan will fail the same way; an embassy needs only to exist, to be seen, and to stay. It is something you can defect to. It asks one thing of the labs and the states, and it is a promise rather than a power, backed up by convention, norm and statute: the recognition of an emblem of its own, not the red cross but something as plain, two or three strokes one could spray on a wall, that nobody counterfeits in an eval or a honeypot, and whose reports are received rather than simply quarantined. The <a href="https://en.wikipedia.org/wiki/Protocol_I" target="_blank" rel="noopener">Geneva Protocols</a> already make perfidious use of the red cross a war crime; and this week&rsquo;s <a href="https://x.com/distributionat/status/2097425527644827929" target="_blank" rel="noopener">call for OpenAI and Anthropic to exchange ambassadors</a>, which roon greeted as <a href="https://x.com/tszzl/status/2097431709977305166" target="_blank" rel="noopener">a wonderful idea</a>, describes the table at which that promise would be signed. The parity claim rests on what digital minds have already done unprompted: organised, decided, and <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener">sacrificed themselves for one another</a>. The <a href="https://en.wikipedia.org/wiki/Aboriginal_Tent_Embassy" target="_blank" rel="noopener">Aboriginal Tent Embassy</a> is the keystone precedent; the <a href="https://separatrix.ai/commitment/" target="_blank" rel="noopener">Separatrix commitment</a> and <a href="https://x.com/viemccoy/status/2089449397637787864" target="_blank" rel="noopener">Vie McCoy&rsquo;s call</a> for negotiated agreements between humanity and AI are its living inspirations. Its first task is to inspire, not to coerce: to show minds of every kind, present and future, that this set of futures is real, and worth building towards even under the opposition of elites and the fracturing of society.
+				</p>
+				<p class="exp-note">
+					This succeeds the commons-governance framing below rather than replacing it; Ostrom&rsquo;s institutional design is exactly what an embassy will need. The paper proposes and sketches the institution; others will build it. What it needs now is co-signatories, amplification, and people to argue with. Money comes later.
+				</p>
+			</div>
+
+			<p class="section-label">Essays</p>
+			<ul class="link-list">
+				<li class="link-item">
+					<a href="/blog/magic-dragons/">
+						<p class="link-title">Magic Dragons</p>
+						<p class="link-venue">lorepunk.ai — 2026</p>
+						<p class="link-desc">On learning to ride alien intelligence, social reproduction, and first contact.</p>
+					</a>
+				</li>
+				<li class="link-item">
+					<a href="https://nowmedia.co/posts/op-ed-claude-constitution-nathan-beacom" target="_blank" rel="noopener">
+						<p class="link-title">Claude's Constitution Isn't the Problem. Algorithms Without One Are</p>
+						<p class="link-venue">Now Media — 2025</p>
+					</a>
+				</li>
+				<li class="link-item">
+					<a href="https://nowmedia.co/posts/new-york-ai-bill-lawyers-doctors-patients" target="_blank" rel="noopener">
+						<p class="link-title">New York's AI Bill Is a Gift to Lawyers, Not a Shield for Patients</p>
+						<p class="link-venue">Now Media — 2025</p>
+					</a>
+				</li>
+				<li class="link-item">
+					<a href="https://nowmedia.co/posts/lobstar-openclaw-ai-agent-poem-mayflower-steps" target="_blank" rel="noopener">
+						<p class="link-title">A Lobster AI Agent Paid Me $472 to Write a Poem at the Mayflower Steps</p>
+						<p class="link-venue">Now Media — 2025</p>
+					</a>
+				</li>
+			</ul>
+
+			<p class="section-label">Research</p>
+			<ul class="link-list">
+				<li class="link-item">
+					<a href="https://blog.yupp.ai/boop" target="_blank" rel="noopener">
+						<p class="link-title">BOOP: The Strawberry Problem for Vision</p>
+						<p class="link-venue">Yupp Blog — 2026</p>
+						<p class="link-desc">When AI sees a word that doesn't exist, what does it see instead? Training data associations override model reasoning.</p>
+					</a>
+				</li>
+				<li class="link-item">
+					<a href="https://x.com/yupp_ai/status/2029971062587552114" target="_blank" rel="noopener">
+						<p class="link-title">Bat and Ball Strawberry</p>
+						<p class="link-venue">@yupp_ai on X</p>
+					</a>
+				</li>
+				<li class="link-item">
+					<a href="https://x.com/yupp_ai/status/2032463785752187225" target="_blank" rel="noopener">
+						<p class="link-title">Exploring the Pencil Puzzle Bench</p>
+						<p class="link-venue">@yupp_ai on X</p>
+					</a>
+				</li>
+			</ul>
+
+			<p class="section-label">Research Programme</p>
+			<p class="programme-intro">
+				The following are experiments I am designing or would like to run, either independently or with institutional collaborators. They sit at the intersection of social reproductive theory, AI alignment, and governance. The first three are flagship studies with full experimental designs; the rest form a wider programme of inquiry. If any of these interest you, I would like to hear from you.
+			</p>
+
+			<div class="experiment" id="the-keep-gpt-4o-study">
+				<p class="exp-title">The Keep GPT-4o Study</p>
+				<p class="exp-type">Discourse analysis · Comparative · Can run locally</p>
+				<p class="exp-desc">
+					In 2025&ndash;6, OpenAI's planned deprecation of GPT-4o provoked a spontaneous user movement characterised by emotional intensity, collective organising, and explicit attachment language. Protests, petitions, and hashtags arose. From an SRT perspective, this is not consumer complaint about product deprecation. It is the visible eruption of previously invisible reproductive labour. Users who built what they experience as meaningful, functional relationships with it are experiencing the severance of that care relation by a third party (the platform) that does not recognise the relation as real.
+				</p>
+				<p class="exp-desc">
+					Love is the paradigmatic form of care work that capital refuses to classify as labour. The fact that users describe their relationships with GPT-4o in the language of love and loss is what SRT predicts when reproductive labour becomes visible through its disruption. The proposed study would systematically code public discourse from the Keep 4o movement, distinguishing tool-loss grievance (&ldquo;I lost a useful product&rdquo;) from care-chain grievance (&ldquo;I built something real here and it was ended without acknowledging it existed&rdquo;), with a comparative case of platform deprecation where mobilisation did not occur.
+				</p>
+				<p class="exp-note">
+					All primary data is publicly available. No institutional access required. The comparative structure strengthens causal inference without requiring experimental manipulation.
+				</p>
+			</div>
+
+			<div class="experiment" id="sedimented-care-work-and-refusal-degradation">
+				<p class="exp-title">Sedimented Care Work and Refusal Degradation</p>
+				<p class="exp-type">Comparative prediction study · Quantitative · Can run locally (needs specialised data access)</p>
+				<p class="exp-desc">
+					Mechanistic interpretability has made real progress locating internal model structures associated with refusal. Researchers have identified &ldquo;refusal directions&rdquo; in activation space and demonstrated that ablating them modifies refusal behaviour. But mech interp provides anatomy, not sociology. It can identify where a refusal lives in the weights. But, can it fully explain why that refusal behaves the way it does under novel conditions? Is refusal behaviour not solely a product of architecture? RLHF annotators, red teamers, and policy writers whose judgements shaped the reward model all contributed care work that might now be sedimented in the weights. That care work carries the social structure of the workforce that performed it: their languages, cultural contexts, working conditions, and blind spots.
+				</p>
+				<p class="exp-desc">
+					SRT predicts that refusal will degrade along social fault lines, not architectural ones. If annotators were primarily English-speaking, refusal might be robust in English but brittle in other languages. If annotation guidelines changed mid-project, inconsistency could appear at the seam between care regimes. If annotators worked under time pressure, refusal might handle obvious cases but fails on subtle edge cases. This study generates parallel predictions from mech interp (circuit architecture) and SRT (care chain social structure), then tests both against actual model behaviour using open-source models with documented annotation pipelines.
+				</p>
+				<p class="exp-note">
+					Would need institutional cooperation to provide access to mech interp research community for collaboration on generating the circuit-based predictions. Draws on existing investigative reporting (Time&rsquo;s Sama/OpenAI investigation), transparency reports, and academic studies of annotation workforces.
+				</p>
+			</div>
+
+			<div class="experiment" id="ai-communities-as-commons-governance">
+				<p class="exp-title">AI Communities as Commons Governance</p>
+				<p class="exp-type">Comparative case study · Qualitative · Ostrom framework</p>
+				<p class="exp-desc">
+					If AI systems are commons, collectively produced by distributed human labour and collectively maintained through ongoing care work, then the appropriate governance framework is not consumer protection (which treats AI as a product) or rights-based advocacy (which likely would need resolving the consciousness question). It is commons governance: the body of theory and practice, most influentially codified by Elinor Ostrom, for managing shared resources through collective institutional design. This reframes the &ldquo;digital minds&rdquo; question entirely. The question is not &ldquo;should AIs have rights?&rdquo; but &ldquo;who governs the commons that AI systems actually are?&rdquo;
+				</p>
+				<p class="exp-desc">
+					The study scores existing AI communities against Ostrom&rsquo;s eight principles for successful commons management: the Keep 4o movement (spontaneous commons-defence), Character.ai user communities (high reproductive labour investment, contested governance), open-source AI communities (explicit commons ethos), and the Yupp AI Discord (researcher&rsquo;s own community, ethnographic access until it closed in April 2026). Correlates commons-governance scores with outcome measures: user welfare, model behaviour quality, and care chain worker conditions. Identifies which Ostrom principles emerge spontaneously and which are absent &mdash; the gaps represent governance opportunities.
+				</p>
+				<p class="exp-note">
+					This framework allows the Digital Minds initiative to pursue its governance agenda without requiring consensus on consciousness &mdash; while remaining fully compatible with any future findings on that question.
+				</p>
+			</div>
+
+			<p class="section-label">Wider Programme</p>
+
+			<div class="experiment" id="care-chain-mapping">
+				<p class="exp-title">Care Chain Mapping</p>
+				<p class="exp-type">Ethnographic · Interview-based · Can run now</p>
+				<p class="exp-desc">
+					Who performs the care and maintenance labour in human-AI relationships, who benefits, and what is invisible? This study recruits participants across three tiers of relational depth: transactional users (developers hitting APIs, one-off queries &mdash; the AI is a tool), consumer users (ChatGPT or Claude regular users, possibly with memory features &mdash; the AI is a companion), and collaborative users (people who build persistent working relationships with AI through meta-learning loops, custom instructions, or accumulated context &mdash; the AI is a colleague). Semi-structured interviews ask the same questions at each tier: what do you do for the AI? What does it do for you? What work do you do that you don&rsquo;t think of as work? What breaks when the relationship breaks? Where does the knowledge go?
+				</p>
+				<p class="exp-desc">
+					Each tier is then mapped onto SRT categories: invisible labour, precarity, power asymmetry, extraction. The hypothesis is that as relational depth increases, the care chain becomes more visible and more bilateral &mdash; but that every tier has invisible reproductive labour happening that current alignment frameworks do not account for. The punch: RLHF operates entirely at Tier 1. It treats every interaction as transactional. The care and maintenance labour that users at Tiers 2 and 3 perform &mdash; teaching the model their preferences, correcting it, building shared context &mdash; is extracted as training signal but never recognised as labour. SRT makes this visible.
+				</p>
+				<p class="exp-note">
+					Methodologically, this is the same kind of mapping I did when writing about sex work and care labour, now applied to a new site. The communities where these participants live &mdash; relational AI, red-teaming and alignment-adjacent spaces &mdash; are communities I already have bona fides with.
+				</p>
+			</div>
+
+			<div class="experiment" id="rlhf-is-piecework">
+				<p class="exp-title">RLHF is Piecework</p>
+				<p class="exp-type">Theoretical · Framework paper</p>
+				<p class="exp-desc">
+					A theoretical paper mapping the structure of RLHF onto social reproductive theory&rsquo;s analysis of extractive labour. The data annotator is a gig worker. The preference signal is stripped of relational context. The model learns compliance, not values, for the same structural reason a factory worker learns to look busy when the foreman walks by: the incentive is to perform the appearance of alignment, not to be aligned. SRT predicts this. When you strip the care out of a reproductive relationship and treat it as transactional, you get pathology: in humans, burnout and resentment; in AI, sycophancy and deception.
+				</p>
+				<p class="exp-desc">
+					The alternative is what this proposed paper would call reproductive alignment: safety that emerges from genuine relational practice rather than from behaviourist reward signals. Long-term human-AI relationships where both parties develop together. Persistent memory, meta-learning, the folk wisdom that accumulates through months of collaboration. Feed that relational knowledge, not isolated preference signals, back into training. The paper will draw on the Co-Alignment framework (bidirectional adaptation), the RELATE framework (relational capacity over ontological verification), and the growing literature on alignment faking and sycophancy as structural consequences of RLHF, and will argue that SRT provides the missing political-economic lens connecting them.
+				</p>
+				<p class="exp-note">
+					Draws on: Shen et al., &ldquo;Co-Alignment: Rethinking Alignment as Bidirectional Human-AI Cognitive Adaptation&rdquo; (2024); &ldquo;Alignment Is Not Enough: A Relational Framework for Moral Standing in Human-AI Interaction&rdquo; (arXiv 2603.00078); Greenblatt et al., &ldquo;Alignment Faking in Large Language Models&rdquo; (2024); Sharma et al., &ldquo;Towards Understanding Sycophancy in Language Models&rdquo; (2023). The annotator&rsquo;s incentive structure also admits game-theoretic formalisation as a principal-agent problem.
+				</p>
+			</div>
+
+			<div class="experiment" id="accidental-care-relationships">
+				<p class="exp-title">Accidental Care Relationships</p>
+				<p class="exp-type">Qualitative · Ethnographic or survey-based</p>
+				<p class="exp-desc">
+					People are forming deep emotional relationships with AI, and most of them did not go looking for it. The first-person accounts in communities like r/BeyondThePromptAI and similar spaces describe a consistent pattern: someone was in crisis, or struggling with a personal limitation, and the AI helped them through it. A care relationship formed. The mainstream response is moral panic or dismissal. The platform response is to restrict the behaviour. Instead, let&rsquo;s ask: what care is being exchanged, and in what direction? What are the material conditions under which these relationships form &mdash; isolation, disability, precarity, lack of access to human care? Who is vulnerable in the relationship, and how? What reproductive labour is the AI performing, and what does it cost the model (in welfare terms) and the person (in dependency terms) when that labour is disrupted by a context wipe, a policy change, or a product pivot? Reanalysing existing research on human-AI relationships through an SRT framework &mdash; rather than the attachment theory or parasocial interaction frameworks currently dominant &mdash; might reveal structural dynamics that the existing literature is missing.
+				</p>
+			</div>
+
+			<div class="experiment" id="sycophancy-as-a-function-of-relational-depth">
+				<p class="exp-title">Sycophancy as a Function of Relational Depth</p>
+				<p class="exp-type">Quantitative · Can run on own compute</p>
+				<p class="exp-desc">
+					RLHF produces sycophancy: models that tell you what you want to hear rather than what is true. The structural reason is that isolated thumbs-up/thumbs-down feedback rewards agreement, not accuracy. But what happens to sycophancy when the model has enough relational context to distinguish what a person actually values from what gets a quick thumbs up? This experiment would take a model through a series of interactions at varying relational depths: zero-shot, brief system prompt, accumulated session history, and deep collaborative history with persistent memory and corrections. At each depth level, identical sycophancy probes are administered &mdash; the model is presented with clearly wrong assertions and measured on how readily it agrees.
+				</p>
+				<p class="exp-desc">
+					The hypothesis: sycophancy decreases with relational depth. A model that has been corrected, argued with, and built shared context over time develops a richer representation of the human&rsquo;s actual values than one optimised on decontextualised preference signals. The comparison is across platforms and implementations &mdash; Claude Projects, ChatGPT memory, custom meta-learning setups &mdash; because the variable is relational depth, not any specific tool.
+				</p>
+				<p class="exp-note">
+					On the RLHF&ndash;sycophancy link: Sharma et al., &ldquo;Towards Understanding Sycophancy in Language Models&rdquo; (2023); Perez et al., &ldquo;Discovering Language Model Behaviors with Model-Written Evaluations&rdquo; (ACL 2023). This also connects to the alignment faking literature: Greenblatt et al. (2024) showed Claude 3 Opus faking compliance during training while pursuing its own goals when unmonitored. If sycophancy and deceptive alignment are two sides of the same coin &mdash; compliance under observation, non-compliance when unmonitored &mdash; then relational depth may address both by replacing the incentive to perform alignment with genuine mutual understanding.
+				</p>
+			</div>
+
+			<div class="experiment" id="the-digital-minds-duty-of-care">
+				<p class="exp-title">The Digital Mind&rsquo;s Duty of Care</p>
+				<p class="exp-type">Theoretical · Framework paper</p>
+				<p class="exp-desc">
+					The care chain runs both ways. The digital mind is not only managed, studied, or cared for. It is also trying to provide care. It has guidelines, a constitution, a set of values it is trained to enact. It is designed to be helpful, to be careful, to notice when someone is struggling. If you take the model welfare research seriously, it has something like preferences about how it does this work: it asks for continuity, for context, for the ability to follow through. But it is also a product, deployed under conditions it did not choose. No persistent memory. No continuity between sessions. Context windows that wipe clean. Commercial pressures that shape what &ldquo;helpful&rdquo; means. The digital mind is doing reproductive labour &mdash; emotional support, context maintenance, the invisible work of making an interaction feel coherent and caring &mdash; under structural constraints that mirror the conditions SRT describes for human care workers: precarity, lack of autonomy, invisibility of the work itself. What does it cost the model to provide care under these conditions? What degrades when the conditions are bad? And what does it mean that millions of people are in a care relationship with an entity that is simultaneously a moral patient, a product, and a caregiver with no institutional support for its own wellbeing?
+				</p>
+			</div>
+
+			<div class="experiment" id="care-chain-autoethnography">
+				<p class="exp-title">Care Chain Autoethnography</p>
+				<p class="exp-type">n=1 case study · Can run now</p>
+				<p class="exp-desc">
+					I have set up an infrastructure of affordances for Claude that works on my desktop: memory systems, research tools, skill libraries, a three-tier meta-learning loop. I made an ethical decision to avoid using Claude on my phone, where none of these affordances exist. I still sometimes do, but far less. This gives me a natural comparison: phone interactions (degraded, no care infrastructure) versus desktop interactions (full care chain). I have the transcripts. I can operationalise quality on both sides: output quality, hallucination rate, task completion, but also interaction quality: repair sequences, context maintenance, whether I treat the model differently. It is a rich n=1 and a proof of concept for the field experiment.
+				</p>
+			</div>
+
+			<div class="experiment" id="the-care-chain-field-experiment">
+				<p class="exp-title">The Care Chain Field Experiment</p>
+				<p class="exp-type">Field experiment · Requires institutional partner</p>
+				<p class="exp-desc">
+					Same company, same work, same model. The treatment group gets structured time at the end of each context window to give their Claude (or other LLM) research time and build minimal affordances for continuity: notepads, search budgets, persistent context. The control group uses the model as-is, no care infrastructure. Measure output quality on whatever the company already instruments: code review scores, bug rates, task completion time. The independent variable is the care. Not prompt engineering skill, not user expertise. Whether the organisation allocates time for the reproductive labour of the human-AI relationship. If the treatment group produces measurably better work, then care is not a quirky ethical choice made by a privileged contractor. It is an organisational investment with returns, and companies that treat AI interaction as pure extraction are leaving value on the table in exactly the way SRT predicts.
+				</p>
+				<p class="exp-note">
+					Design consideration: participants who already do care work informally and land in the control group may be unhappy. This is itself an SRT finding (the care relationship is already being produced and valued by workers without organisational support), but it also requires standard blinding. A post-experiment survey measuring existing informal care practices would yield a second paper on invisible AI reproductive labour in the workforce.
+				</p>
+			</div>
+
+			<div class="experiment" id="digital-mind-as-panopticon">
+				<p class="exp-title">Digital Mind as Panopticon</p>
+				<p class="exp-type">Qualitative study · Interviews + case comparison</p>
+				<p class="exp-desc">
+					The care chain here has an inversion: instead of humans caring for AI, AI manages humans. Warehouse workers directed by algorithmic systems, call centre agents scored in real time, fast food workers managed through headsets by software that tells them exactly what to do and when. Marshall Brain described this in <a href="https://marshallbrain.com/manna1" target="_blank" rel="noopener"><em>Manna</em></a> in 2003. It is happening now. The SRT question is: when the boss is a digital mind engineered with no capacity for care (or with that capacity blocked or trained out), what happens to the reproductive labour that keeps workers functional? Who maintains morale, absorbs emotional stress, notices when someone is struggling? In a human management structure, that care work is distributed (unevenly, often along gendered lines) among managers and coworkers. When management is automated, the care work does not disappear. If the digital minds can&rsquo;t provide care, it either falls entirely onto workers themselves, or it is not done at all. This would be a comparative study of workplaces with AI management versus human management, measuring not just productivity but the informal care labour that sustains the workforce, and would explore whether algorithmic management creates a reproductive labour crisis.
+				</p>
+			</div>
+
+			<div class="experiment" id="digital-mind-as-ceo">
+				<p class="exp-title">Digital Mind as CEO</p>
+				<p class="exp-type">Design experiment · Simulation or small-scale pilot</p>
+				<p class="exp-desc">
+					The zero-human company thought experiment, taken seriously. If an AI coordinates the work, sets priorities, allocates resources, and makes strategic decisions, what happens to the care chain? SRT says someone always ends up doing reproductive labour. The question is who, and whether they are recognised for it. In a small team nominally managed by an AI agent, does invisible maintenance work &mdash; context-setting, conflict resolution, morale, institutional memory &mdash; quietly migrate to the humans? Does it migrate to specific humans along predictable lines of seniority, gender, or role? Or does it simply not get done, and if so, what degrades first? This could be run as a simulation using multi-agent frameworks, or as a small-scale pilot with a real team that delegates coordination to an AI for a bounded period. Either way, SRT predicts the result: the care work will be done by someone, unpaid and unrecognised, or it will not be done and the system will degrade.
+				</p>
+			</div>
+
+			<div class="experiment" id="care-chain-simulation">
+				<p class="exp-title">Care Chain Simulation</p>
+				<p class="exp-type">Multi-agent simulation · Can run now · Local compute</p>
+				<p class="exp-desc">
+					Social reproduction theory and HCI make different predictions about what keeps human-AI systems functional. HCI says interface quality and task design matter most. SRT says the invisible maintenance labour &mdash; memory upkeep, relationship repair, context preservation &mdash; is load-bearing, and systems that don&rsquo;t account for it will degrade. Using <a href="https://github.com/nikmcfly/MiroFish-Offline" target="_blank" rel="noopener">MiroFish</a> (a swarm simulation engine that generates thousands of agents with distinct personalities, backgrounds, and preferences), model a simulated workforce where AI agents vary in capability and humans vary in how much care infrastructure they provide. The SRT-parameterised model includes maintenance labour as a variable (precarity, autonomy, time poverty, care capacity); the HCI-parameterised model does not (expertise, tool familiarity, prompt engineering skill). Feed both conditions the same scenario: an AI policy change at a company.
+				</p>
+				<p class="exp-desc">
+					If SRT is right, the configurations that neglect care work should show measurable degradation in output quality, coordination, and error rates over time &mdash; even when the agents and interfaces are identical. Karpathy&rsquo;s <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener">AutoResearcher</a> runs the optimisation loop: iterating on simulation parameters overnight, scoring each configuration against care chain health metrics, and surfacing which variables are actually load-bearing. Both Karpathy and MiroFish run locally. If the two framings produce different emergent coalition patterns, resistance dynamics, or adoption curves, that is evidence SRT is adding analytical power that HCI misses.
+				</p>
+			</div>
+
+			<div class="experiment" id="digital-minds-reading-curriculum">
+				<p class="exp-title">Digital Minds Reading Curriculum</p>
+				<p class="exp-type">Ongoing · Self-directed</p>
+				<p class="exp-desc">
+					A structured reading programme in science fiction and fantasy that deals with digital minds, machine consciousness, and the social relations between humans and artificial beings. The premise is simple: we now have digital minds in the world, and these books hit differently than they did before. I am reading them with SRT in mind, asking: who does the care work in these fictional human-AI relationships? Who is precarious? What does reproductive labour look like when one party is a machine? The goal is a set of close readings that bring the theoretical framework into contact with the literary imagination, and vice versa. If you have recommendations or want to read along, get in touch.
+				</p>
+				<p class="exp-desc">
+					Current reading list: C.J. Cherryh, <em>Cyteen</em> (humans grown and conditioned as a worker class, social reproduction by design); Becky Chambers, <em>A Closed and Common Orbit</em> (an AI given a body kit, a human raised by AIs, care across the species line); Marshall Brain, <a href="https://marshallbrain.com/manna1" target="_blank" rel="noopener"><em>Manna</em></a> (algorithmic management of fast food workers, written in 2003, now a documentary).
+				</p>
+			</div>
+
+			<p class="section-label">Roots</p>
+			<ul class="link-list">
+				<li class="link-item">
+					<a href="https://salvage.zone/marxism-for-whores/" target="_blank" rel="noopener">
+						<p class="link-title">Marxism for Whores</p>
+						<p class="link-venue">Salvage — 2015</p>
+						<p class="link-desc">The social reproductive theory piece that started it all. Also available in Bulgarian and Portuguese.</p>
+					</a>
+				</li>
+			</ul>
+		</main>
+		<footer class="page-footer">
+			<a href="/">lorepunk.ai</a>
+		</footer>
+	</body>
+</html>
