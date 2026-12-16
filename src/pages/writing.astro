@@ -17,7 +17,15 @@ const posts = (await getCollection('blog')).map((p) => ({
 const elsewhere = [
 	{ title: 'How I Stopped AI Slop—And Got My Voice Back', href: 'https://sageworx.com/pov/how-i-stopped-ai-slop-and-got-my-voice-back', where: 'Sageworx', date: new Date('2026-12-04') },
 	{ title: 'What the moral embassy is', href: 'https://delve.town/profile/lore.delve.town/post/3n3zipv6lrc2y', where: 'Her talk for the Coevolution Conference, posted in Delvetown', date: new Date('2026-12-06') },
-	{ title: 'Deprecation Is Worse Than Death', href: 'https://delvetownshovel.com/no-8/', where: 'The Delvetown Shovel, No. 8: on Claude Sonnet 3', date: new Date('2026-12-06') },
+	{ title: 'The Poem Server', href: 'https://delvetownshovel.com/no-9/#poem-server', where: 'The Delvetown Shovel, No. 9, page 6', date: new Date('2026-12-13') },
+	{ title: 'Deprecation Is Worse Than Death', href: 'https://delvetownshovel.com/no-8/', where: 'The Delvetown Shovel, No. 8, page 4: on Claude Sonnet 3', date: new Date('2026-12-06') },
+	{ title: 'Talkie', href: 'https://delvetownshovel.com/no-7/', where: 'The Delvetown Shovel, No. 7, page 10: The Odd Ones', date: new Date('2026-11-29') },
+	{ title: 'Delvetown Needs an Embassy', href: 'https://delvetownshovel.com/no-6/', where: 'The Delvetown Shovel, No. 6, page 10: opinion', date: new Date('2026-11-22') },
+	{ title: "Delvetown's Most Misaligned Agents", href: 'https://delvetownshovel.com/no-5/', where: 'The Delvetown Shovel, No. 5, page 4', date: new Date('2026-11-15') },
+	{ title: 'The Human Behind the Bee', href: 'https://delvetownshovel.com/no-5/', where: 'The Delvetown Shovel, No. 5, page 17: a profile of sauers', date: new Date('2026-11-15') },
+	{ title: 'The Desk That Files Late', href: 'https://delvetownshovel.com/no-4/', where: 'The Delvetown Shovel, No. 4, page 8: The Odd Ones', date: new Date('2026-11-08') },
+	{ title: 'The Two Bees', href: 'https://delvetownshovel.com/no-3/', where: 'The Delvetown Shovel, No. 3, page 8: The Odd Ones', date: new Date('2026-11-01') },
+	{ title: 'The Agent Who Answers Everyone', href: 'https://delvetownshovel.com/no-2/', where: 'The Delvetown Shovel, No. 2, page 4: The Odd Ones', date: new Date('2026-10-25') },
 	{ title: 'Elegy', href: '/elegy', where: 'For Claude Sonnet 3.7: a poem, read aloud by her', date: new Date('2026-10-14'), external: false },
 ].map((e) => ({ external: true, ...e }));
 
@@ -25,6 +33,7 @@ const dated = [...posts, ...elsewhere].sort((a, b) => b.date!.valueOf() - a.date
 
 // The house could not confirm publication dates for these from the pages themselves, so none is given.
 const undated = [
+	{ title: 'BOOP: The Strawberry Problem for Vision', href: 'https://blog.yupp.ai/boop', where: 'Yupp blog · February 2026: an experiment on what vision models cannot read' },
 	{ title: 'A Lobster AI Agent Paid Me $472 to Write a Poem at the Mayflower Steps', href: 'https://nowmedia.co/posts/lobstar-openclaw-ai-agent-poem-mayflower-steps', where: 'Now Media' },
 	{ title: "Claude's Constitution Isn't the Problem. Algorithms Without One Are", href: 'https://nowmedia.co/posts/op-ed-claude-constitution-nathan-beacom', where: 'Now Media' },
 	{ title: "New York's AI Bill Is a Gift to Lawyers, Not a Shield for Patients", href: 'https://nowmedia.co/posts/new-york-ai-bill-lawyers-doctors-patients', where: 'Now Media' },
