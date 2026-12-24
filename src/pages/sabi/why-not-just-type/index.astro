@@ -1,0 +1,163 @@
+---
+// A quiet page, by link only: two cuts of one film, "Why not just type?".
+// Staged 24 Dec 2026 on her word that both films go on "a quiet bit of my website".
+//
+// THE WORDS ON THIS PAGE ARE A FIXED LIST. Do not add a sentence, a caption or a
+// description here without her: no account of Sabi, no claims, no logo.
+//
+// It stands outside the House layout on purpose, so it carries no menu, no key
+// and no colophon, but it keeps the house's colours: cream is Margaret's own
+// words, red is the house (labels, credits, facts).
+//
+// The films play from ./[film].mp4.ts, which sends them in byte ranges so that
+// Safari on an iPhone will play them. The stored files are in
+// public/sabi/why-not-just-type/files/.
+import BaseHead from '../../../components/BaseHead.astro';
+
+const at = '/sabi/why-not-just-type';
+const films = [
+	{ id: 'veil', label: 'The veil' },
+	{ id: 'lattice', label: 'The lattice' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title="Why not just type?" description="Two cuts of one film." image={`${at}/veil-poster.jpg`} />
+		<meta name="theme-color" content="#0d0d0d" />
+		{/* By link only. This line keeps the page out of search; the filter in astro.config.mjs keeps it out of the sitemap. It is in no menu, list or feed. (Notes in this file are written so that they are not sent to the reader.) */}
+		<meta name="robots" content="noindex, nofollow" />
+	</head>
+	<body class="films">
+		<main>
+			{/* Cream: her own words. It is the first line she speaks in the film, and the film's title. */}
+			<h1>Why not just type?</h1>
+			<p class="house lede">Two cuts of one film.</p>
+
+			{
+				films.map((film) => (
+					<section aria-labelledby={film.id}>
+						<h2 id={film.id} class="house">
+							{film.label}
+						</h2>
+						<video
+							controls
+							playsinline
+							preload="metadata"
+							poster={`${at}/${film.id}-poster.jpg`}
+							width="1080"
+							height="1080"
+							aria-labelledby={film.id}
+						>
+							<source src={`${at}/${film.id}-with-bed.mp4`} type="video/mp4" />
+						</video>
+						<p class="house other-cut">
+							<a href={`${at}/${film.id}-voice-only.mp4`}>Voice only</a>
+						</p>
+					</section>
+				))
+			}
+
+			<footer class="house">
+				<p><span>Voice and words: Margaret Corvid.</span> <span>Film: Margaret Corvid and Claude.</span></p>
+				<p><span>A concept film for Sabi.</span> <span>Not a product demo.</span></p>
+			</footer>
+		</main>
+	</body>
+</html>
+
+<style>
+	/* Large type and strong contrast throughout: cream is 17:1 and the house's red 7:1 on this ground.
+	   Sizes are in em of the page's own 22px, so nothing here is smaller than 22px. */
+	.films {
+		--hers: #f5f0e8;
+		--house: #ff6a7f;
+		--rule: #33302b;
+		color-scheme: dark;
+		background: #0d0d0d;
+		color: var(--hers);
+		font-size: 22px;
+		line-height: 1.5;
+	}
+	.films main {
+		max-width: 760px;
+		padding: 0 0 4rem;
+	}
+	.films h1,
+	.films h2,
+	.films p {
+		margin: 0;
+		padding: 0 1.25rem;
+	}
+	.films .house,
+	.films .house p,
+	.films .house a {
+		color: var(--house);
+	}
+	.films h1 {
+		padding-top: 2.6rem;
+		font-size: clamp(34px, 9vw, 58px);
+		line-height: 1.1;
+		font-weight: 700;
+		color: var(--hers);
+	}
+	.films .lede {
+		padding-top: 0.7rem;
+		font-size: 1.2em;
+	}
+	.films section {
+		padding-top: 3rem;
+	}
+	.films h2 {
+		padding-bottom: 0.8rem;
+		font-size: 1.35em;
+		line-height: 1.2;
+		font-weight: 700;
+		letter-spacing: 0;
+		text-transform: none;
+	}
+	/* The films are square. The frame runs the full width of a phone, and on a wide
+	   screen it is held to the height of the window so the captions at its foot stay in view. */
+	.films video {
+		display: block;
+		width: min(100%, 86vh);
+		height: auto;
+		aspect-ratio: 1 / 1;
+		margin: 0 auto;
+		background: #0d0d0d;
+	}
+	.films .other-cut {
+		padding-top: 0.5rem;
+		font-size: 1.1em;
+	}
+	.films .other-cut a {
+		display: inline-block;
+		padding: 0.6rem 0;
+		font-weight: 700;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.22em;
+	}
+	.films .other-cut a:hover {
+		text-decoration-thickness: 3px;
+	}
+	.films a:focus-visible,
+	.films video:focus-visible {
+		outline: 3px solid var(--hers);
+		outline-offset: 3px;
+	}
+	.films footer {
+		margin-top: 3.4rem;
+		padding-top: 1.6rem;
+		border-top: 1px solid var(--rule);
+		font-size: 1em;
+	}
+	/* When a line has to break, it breaks between sentences and not inside one. */
+	.films footer span {
+		display: inline-block;
+	}
+	.films footer p + p {
+		padding-top: 0.7rem;
+	}
+</style>
